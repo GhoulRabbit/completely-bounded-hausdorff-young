@@ -1,0 +1,1234 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{{\mathbb R}}
+\newcommand{\N}{{\mathbb N}}
+\newcommand{\C}{{\mathbb C}}
+\newcommand{\F}{{\mathcal F}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={The completely bounded Hausdorff--Young constant},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries
+The completely bounded Hausdorff--Young constant\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 27 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We answer a question of Pisier by proving that the completely
+bounded Hausdorff--Young constant on $\R^d$ equals one for
+$1\le p\le2$. For $1<p<2$ the scalar constant is strictly smaller,
+and already two-by-two matrices give a strict increase.
+The norm stays strictly below one at every fixed finite matrix
+size for these exponents. At size $N^d$ it is at least
+$\cos^{2d}(\pi/(2N+2))$.
+The complete norm equals one on every locally compact group,
+even when the input is restricted to a fixed measurable set of
+positive finite measure. The result extends to twisted regular
+representations and in particular to the Weyl transform.
+The tests are finite-dimensional compressions of translations.
+On a group, pairing two such compressions on vectors concentrated
+near the diagonal cancels the multiplier and recovers a Haar
+measure average.
+
+\section{The complete norm of the Fourier transform}
+
+For a linear map $T$ between operator spaces define
+\[
+ \|T\|_n=\|\operatorname{id}_{M_n}\otimes T:
+                   M_n(E)\longrightarrow M_n(F)\|,\qquad
+ \|T\|_{\rm cb}=\sup_{n\ge1}\|T\|_n,\qquad T:E\to F .
+\]
+Throughout the paper $1\le p\le2$ and $1/p+1/q=1$.
+On $\R^d$ write $H_{p,n}(\R^d)$ for the $n$th matrix norm
+of $\F:L^p\to L^q$ with the natural operator space structures,
+and $H_{p,\mathrm{cb}}(\R^d)$ for the supremum.
+The Babenko--Beckner theorem \cite{Babenko,Beckner} gives
+\[
+          H_{p,1}(\R^d)=B_p^d,\qquad
+          B_p=(p^{1/p}/q^{1/q})^{1/2}
+\]
+with the endpoint interpreted by continuity.
+
+In 2002 Pisier asked Parcet whether the completely bounded norm
+also equals $B_p^d$. Cowling, Martini, M\"uller and Parcet
+\cite[Remark 5.5]{CMMP} recorded the question and posed its
+global and local versions for groups.
+
+\begin{theorem}\label{thm:main}
+For all integers $d,N\ge1$ and every $1\le p\le2$,
+\[
+             H_{p,\mathrm{cb}}(\R^d)=1,\qquad
+             H_{p,N^d}(\R^d)\ge
+                 \cos^{2d}\!\left(\frac{\pi}{2(N+1)}\right).
+\]
+For $1<p<2$ and $n\ge2$ one has
+\[
+    B_p^d<H_{p,2}(\R^d)\le H_{p,n}(\R^d)
+          \le 1-\sin(2\pi/q)\exp(-C_d n^2)
+\]
+for a finite constant $C_d$ depending only on $d$. Also
+$H_{p,n}(\R^d)\le n^{2/p-1} B_p^d$.
+\end{theorem}
+
+To see what changes at matrix levels, take a cube of volume one.
+Each translation compressed to the cube has norm at most one.
+More importantly, averaging these compressions against an
+arbitrary matrix-valued contraction still gives a contraction.
+The averaging operator has a kernel bounded by one on the
+product of two unit cubes. These two bounds are precisely the
+two input endpoint estimates for the natural matrix norms.
+After Fourier transformation the compressions become rank-one
+matrices sampled from the continuous family of characters.
+The resulting lower bound tends to one. Section~\ref{sec:cube}
+gives two quantitative versions. The proof for matrices of size
+two in Section~\ref{sec:two} uses a fourth-order perturbation of
+a matrix Gaussian. For example $H_{4/3,2}(\R)>(421/400)B_{4/3}$.
+Matrix norms are nondecreasing by adjoining zero rows and columns.
+For the strict upper bound at finite levels, Section~\ref{sec:finite}
+uses two averages along an interpolation strip to reduce the
+problem to a scalar uncertainty principle.
+
+On a locally compact group $G$ we write $\F_{\sigma,p}$ for
+the Fourier transform associated to a normalized continuous
+unitary multiplier $\sigma$, with the twisted left regular
+representation at $p=1$ and Plancherel coordinates at $p=2$.
+Section~\ref{sec:group} specifies the interpolation spaces,
+including the conventions for nonunimodular groups. For
+$\sigma=1$ this is the group transform in \cite[Section 2]{CMMP}.
+
+\begin{theorem}\label{thm:group}
+Let $G$ be a locally compact group and $\sigma$ a normalized
+continuous unitary multiplier. If $G$ is second countable,
+$\sigma$ may also be jointly Borel measurable.
+For every measurable $E\subset G$ with $L^p(E)\ne\{0\}$,
+\[
+      \|\F_{\sigma,p}:L^p(E)\longrightarrow
+                                FL_\sigma^q(G)\|_{\rm cb}=1 .
+\]
+Moreover, with $M_u f=uf$, the map
+\[
+   u\longmapsto\F_{\sigma,p}M_u:\quad
+   L^\infty(G)\longrightarrow
+                 \operatorname{CB}(L^p(G), FL_\sigma^q(G))
+\]
+is a complete isometry.
+\end{theorem}
+
+Here the $k$th matrix space of $\operatorname{CB}(E,F)$ is
+$\operatorname{CB}(E,M_k(F))$. In particular the local complete
+constant, obtained by restricting inputs to arbitrarily small
+identity neighbourhoods, is one. On a second countable real Lie
+group of dimension $d\ge1$, Wang \cite{Wang} obtains $B_p^d$
+for the scalar local constant, strictly smaller for $1<p<2$.
+For the Weyl transform and quantum Euclidean spaces, Qiu and
+Xiong \cite{QX} obtain the scalar Euclidean constant. The
+group theorem yields complete norm one for these transforms
+as shown in Section~\ref{sec:weyl}.
+
+\section{Compressed translations on a cube}\label{sec:cube}
+
+We first give a direct proof on $\R^d$. We use
+$\widehat f(\xi)=\int f(x)e^{-2\pi i x\cdot \xi}\,dx$ and
+$q=p/(p-1)$, with $q=\infty$ at $p=1$. We write $M_n(E)$
+for the $n$th matrix space of an operator space $E$.
+The natural matrix norms on commutative $L^s$ spaces are as follows.
+At $s=\infty$ one uses the essential supremum of the matrix operator
+norm. At $s=1$ one uses the predual structure, so
+\begin{equation}\label{eq:matrixL1}
+ \|F\|_{M_n(L^1)}
+  =\sup_{m\ge1}\ \sup_{\|U\|_{M_m(L^\infty)}\le1}
+      \left\|\int U(x)\otimes F(x)\,dx\right\|_{\rm op}.
+\end{equation}
+For $1<s<\infty$ one interpolates these two matrix spaces at $1/s$,
+starting at $\infty$. In particular $L^2$ is the operator Hilbert
+space $OH$ \cite{Pisier}. A Hilbert space isometry between two
+such spaces is a complete isometry.
+
+At $p=1$ the Fourier transform is a complete contraction by
+\eqref{eq:matrixL1}, taking $U$ to be a scalar character.
+At $p=2$ this follows from Plancherel. Complex interpolation gives
+the upper bound one at every intermediate order.
+
+\begin{proposition}\label{prop:cube}
+For every integer $N\ge2$ and $n=N^d$ there is a nonzero
+$F_N\in M_n(C_c(\R^d))$, supported on $[-1,1]^d$, such that
+simultaneously for $1\le p\le2$,
+\begin{equation}\label{eq:euclideangap}
+ \|F_N\|_{M_n(L^p)}\le1,\qquad
+ \|\widehat F_N\|_{M_n(L^q)}\ge \beta_N^d,
+\end{equation}
+where, writing $H_j=\sum_{k=1}^j 1/k$ and denoting Euler's constant
+by $\gamma$,
+\begin{equation}\label{eq:exactbeta}
+ \beta_N=1-\frac2{\pi^2}
+       \left(\sum_{k=N}^\infty \frac1{k^2}+\frac{H_{N-1}}N\right)
+ =1-\frac{2(\log N+1+\gamma)}{\pi^2N}+O(N^{-3}).
+\end{equation}
+For each $p$ the same bounds are possible with support
+in any prescribed neighbourhood of the origin.
+\end{proposition}
+\begin{proof}
+Let $Q=[0,1]^d$, $I_N=\{0,\ldots,N-1\}^d$ and
+$e_\eta(s)=\mathbf1_Q(s)e^{2\pi i \eta\cdot s}$.
+Let $V:\C^n\to L^2(\R^d)$ be the isometry with columns
+$e_k$, $k\in I_N$. Write $T_x f(s)=f(s-x)$ and put
+\[
+                  F_N(x)=V^* T_x V .
+\]
+The support follows from $Q-Q=[-1,1]^d$, and continuity from
+strong continuity of translation. The matrix $L^\infty$ bound
+is immediate. For the matrix $L^1$ bound, the integral in
+\eqref{eq:matrixL1} is a compression of the operator on
+$L^2(Q;\C^m)$ with kernel $U(s-t)$. Its norm is at most one
+by Cauchy--Schwarz, since $|Q|=1$. Interpolation proves the
+first inequality of \eqref{eq:euclideangap}.
+
+By the change of variables $t=s-x$,
+\[
+ H_N(\xi):=\widehat F_N(\xi)=v_\xi v_\xi^*,\qquad
+ v_\xi=V^*e_{-\xi}.
+\]
+Thus $\|H_N(\xi)\|_{\rm op}=\Tr H_N(\xi)=:w_N(\xi)\le1$
+and $\int w_N=n$ by Plancherel. On $M_n(L^s)$ consider
+\[
+               \ell_N(X)=\frac1n\int \Tr[H_N(\xi)^*X(\xi)]\,d\xi .
+\]
+This functional has norm at most one for $s=\infty$. For $s=1$
+apply \eqref{eq:matrixL1} with $U=\overline{H_N}$, conjugating
+entries individually, and evaluate on the unit vector
+$n^{-1/2}\sum_{j=1}^n e_j^{\,0}\otimes e_j^{\,0}$, where the
+$e_j^{\,0}$ are the standard coordinate vectors. This gives the
+same bound. Interpolation now yields
+\begin{equation}\label{eq:cubeestimate}
+ \|\widehat F_N\|_{M_n(L^q)}\ge\ell_N(H_N)=
+                  \frac1n\int w_N(\xi)^2\,d\xi .
+\end{equation}
+
+Set $\operatorname{sinc}(t)=\sin(\pi t)/(\pi t)$, with value
+one at zero. Then $w_N(-\xi)=\prod_{j=1}^d u_N(\xi_j)$ with
+$u_N(t)=\sum_{k=0}^{N-1}\operatorname{sinc}^2(t-k)$.
+By Plancherel the overlap of two translates of
+$\operatorname{sinc}^2$ separated by $k\in\mathbb Z$ equals
+\[
+ \int_{-1}^1(1-|s|)^2 e^{2\pi i k s}\,ds
+    =\begin{cases}2/3 & k=0,\\
+              1/(\pi^2 k^2)& k\ne0 .
+      \end{cases}
+\]
+Consequently
+\[
+ \frac1N\int_{\R}u_N^2
+    =\frac23+\frac2{\pi^2}\sum_{k=1}^{N-1}\frac{1-k/N}{k^2}
+    =\beta_N .
+\]
+The expansion in \eqref{eq:exactbeta} follows by Euler--Maclaurin,
+as the terms of order $N^{-2}$ cancel. Thus the right side of
+\eqref{eq:cubeestimate} equals $\beta_N^d$.
+Finally, for support in a smaller cube
+use $h^{-d/p}F_N(x/h)$ with $h>0$. The normalized dilations on
+both sides are complete isometries by the endpoint formulas
+and interpolation, applying the inverse dilation as well.
+\end{proof}
+
+\subsection{A matrix bound with quadratic decay}\label{sec:smooth}
+
+A smoother spatial weight improves the rate. We put different
+weights on the input and on the test for its Fourier transform.
+
+\begin{proposition}\label{prop:rate}
+For $1\le p\le2$, at level $n=N^d$ the matrix norm of the
+Euclidean Fourier transform is at least
+\[
+                  \cos^{2d}\left(\frac{\pi}{2(N+1)}\right).
+\]
+The same bound holds for tests supported in any ball about zero.
+\end{proposition}
+\begin{proof}
+First let $d=1$. Set $I=[-1/2,1/2]$ and
+$u(s)=\sqrt2\cos(\pi s)\mathbf1_I(s)$, so $\|u\|_2=1$.
+For $0\le\Re z\le1$ use
+\[
+   A_z(x)=M_{u^z}T_x M_{u^z},
+\]
+where $M_v$ means multiplication by $v$, and the powers vanish
+off the open interval. For any isometry $V:\C^N\to L^2(I)$ write
+$B_z=V^* A_z V$. For real $0\le\theta\le1$,
+\begin{equation}\label{eq:win}
+           \|B_\theta\|_{M_N(L^{1/\theta})}\le1.
+\end{equation}
+At $\Re z=0$ use the operator norm. At $\Re z=1$ use
+\eqref{eq:matrixL1} with scalar kernel majorant $u(s)u(t)$, of
+operator norm one. Interpolation gives \eqref{eq:win}.
+
+We also have the testing inequality
+\begin{equation}\label{eq:wout}
+       \left\|\int \overline{\widehat B_\theta(\xi)}
+                           \otimes X(\xi)\,d\xi\right\|_{\rm op}
+                \le\|X\|_{M_N(L^{1/\theta})}.
+\end{equation}
+Indeed interpolate with the analytic kernel
+$\overline{\widehat B_{\bar z}}$. On $\Re z=1$ its pointwise
+norm is at most one by the matrix $L^1$ estimate above.
+On $\Re z=0$ the uncompressed frequency kernel of
+$\widehat A_{\bar z}(\xi)$ is
+\[
+               u(s)^{\bar z}e^{-2\pi i\xi(s-t)}u(t)^{\bar z}.
+\]
+The two families of vectors in this rank-one kernel, after
+compression and conjugation, are Parseval frames by Plancherel,
+since $|u^{\bar z}|=1$ on $I$. The integral in \eqref{eq:wout}
+is therefore a compression between two isometries of the
+multiplication operator with symbol $X$. This gives the bound
+on $M_N(L^\infty)$. For both interpolations one may first use
+$u+\varepsilon$ on $I$, normalized in $L^2(I)$ and zero outside,
+so that the logarithm on $I$ is bounded, and pass to the limit.
+For \eqref{eq:wout} it suffices to start with compactly supported
+simple $X$, and the endpoint formulas apply directly.
+
+Take one isometry $V$ for the input at $\theta=1/p$ and another
+isometry $W$ for the test at $\theta=1/q$. By
+\eqref{eq:win}, \eqref{eq:wout} and Plancherel, the matrix norm
+is at least the norm of the compression of
+\[
+            \int A_{1/p}(x)\otimes\overline{A_{1/q}(x)}\,dx
+\]
+to $V\C^N\otimes\overline{W\C^N}$. We choose the two ranges to
+contain the factors of the vector
+\[
+ \psi(s,t)=u(s)^{1/p}u(t)^{1/q} D(s-t),\qquad
+ D(z)=\sum_{k=0}^{N-1} d_k e^{2\pi i k z},\qquad
+ d_k=\sqrt{\frac2{N+1}}\sin\frac{(k+1)\pi}{N+1}.
+\]
+There are at most $N$ terms, so these choices are possible.
+Putting
+\[
+                  c(z)=\int u(s)^{2/p}u(s-z)^{2/q}\,ds ,
+\]
+we obtain the following Rayleigh quotient by $z=s-t$:
+\begin{equation}\label{eq:ratio}
+                \frac{\int_{\R} c(z)^2 |D(z)|^2\,dz}
+                     {\int_{\R} c(z) |D(z)|^2\,dz}.
+\end{equation}
+In the numerator the simultaneous shift leaves $z$ fixed and
+integration in $x$ gives the second factor $c(z)$.
+
+The periodization $\sum_{j\in\mathbb Z}c(z+j)$ is at most one
+by H\"older on the unit circle, since the supports of integer
+translates of $u$ are disjoint up to endpoints. The denominator
+of \eqref{eq:ratio} is thus at most $\int_I|D|^2=1$.
+For $z\in I$, replace $s$ by $z-s$ in the formula for $c$ and
+average the two integrands. Evenness and the arithmetic--geometric
+mean inequality give
+\[
+ c(z)\ge\int u(s)u(s-z)\,ds
+       =(1-|z|)\cos(\pi z)+\pi^{-1}\sin(\pi|z|)
+       \ge\cos(\pi z).
+\]
+The last step follows by differentiating $\sin t-t\cos t$.
+The numerator is therefore at least
+\[
+   \int_I\cos^2(\pi z)|D(z)|^2\,dz
+      =\frac{1+\sum_{k=0}^{N-2}d_k d_{k+1}}2
+      =\cos^2\left(\frac{\pi}{2(N+1)}\right),
+\]
+using $d_{k-1}+d_{k+1}=2\cos(\pi/(N+1))d_k$ with
+$d_{-1}=d_N=0$.
+
+In dimension $d$ use products of the windows, isometries and
+test vectors. The endpoint bounds still have constant one and
+the Rayleigh quotient is the $d$th power of \eqref{eq:ratio}.
+Finally apply the normalized dilations of
+Proposition~\ref{prop:cube}.
+\end{proof}
+
+\section{Local compression for a twisted regular representation}\label{sec:group}
+
+Let $G$ be a locally compact group with left Haar measure $\mu$.
+We use Haar measure on its usual localizable completion, with
+essential suprema understood locally. Write $dx=d\mu(x)$ and
+$w(t)=\Delta(t)^{-1}$, so $d(t^{-1})=w(t)\,dt$.
+Let $\sigma:G\times G\to\mathbb T$ be a continuous normalized
+multiplier. When $G$ is second countable we also allow a jointly
+Borel measurable multiplier. Thus $\sigma(e,x)=\sigma(x,e)=1$ and
+\[
+     \sigma(x,y)\sigma(xy,z)=\sigma(x,yz)\sigma(y,z).
+\]
+On $L^2(G)$ put
+\[
+ (\lambda_\sigma(x)g)(s)=\sigma(x,x^{-1}s)g(x^{-1}s),
+ \qquad
+ \lambda_\sigma(f)=\int f(x)\lambda_\sigma(x)\,dx\quad(f\in L^1).
+\]
+The ordinary left regular representation corresponds to $\sigma=1$.
+
+\subsection{The operator space of Fourier transforms}
+
+Let $M_\sigma$ be the von Neumann algebra generated by the
+$\lambda_\sigma(x)$. For $2\le q\le\infty$ we use the matrix norms
+\begin{equation}\label{eq:FL}
+       FL_\sigma^q(G)=[M_\sigma,OH(L^2(G))]_{2/q}.
+\end{equation}
+We take the indicated endpoint spaces for $q=\infty,2$.
+Compatibility is by left convolution. Namely, both endpoints
+act from compactly supported $L^2$ vectors into $L^2(G)$.
+For $f\in L^2(G)$ the action on $g$ is
+\begin{equation}\label{eq:kernel}
+ s\longmapsto\int f(st^{-1})\sigma(st^{-1},t)g(t)w(t)\,dt .
+\end{equation}
+Its $L^2$ norm is at most
+$\|f\|_2\int |g(t)|w(t)^{1/2}\,dt$ by Minkowski's inequality.
+This realization is injective. The kernel on any product of
+compact sets is square integrable. If the action is zero, test on
+$KQ\times Q$ with $K,Q$ compact and $\mu(Q)>0$.
+The kernel there vanishes, hence $f=0$ almost everywhere on $K$
+by $s=xt$ for $t\in Q$. Formula \eqref{eq:kernel} agrees with
+the integrated representation on $L^1\cap L^2$.
+
+For the ordinary group this is the Fourier--Lebesgue space of
+\cite[Section 2]{CMMP}, with the natural operator space structure.
+Indeed, in left convolution coordinates the Plancherel identification
+of $FL^2$ is $f\mapsto f$. The operator $L^2$ space is $OH$.
+In the terminology of \cite[Sections 3.3 and 4.1, pp.~809, 815]{Daws}, the
+left space is the one with Izumi parameter $-1/2$, with the
+opposite predual in the interpolation couple when the von Neumann
+algebra has its given matrix norms. Reiteration between this
+midpoint and the algebra gives \eqref{eq:FL}. Thus at $q\ge2$
+one can specify all the norms required here without choosing
+matrix coordinates for $FL^1$. In the Hilsum realization the
+ordinary transform is $L_f\Delta^{1/q}$ \cite[(2.6)]{CMMP}.
+The interpolation in \eqref{eq:FL} incorporates this modular factor.
+
+The Fourier transform $\F_{\sigma,p}$ is the interpolation of
+$f\mapsto\lambda_\sigma(f)$ on $L^1$ with the identity on
+$L^2$ in these coordinates. It is a complete contraction.
+For the first endpoint, compress the unitaries
+$\lambda_\sigma(x)$ to finite-dimensional subspaces and apply
+\eqref{eq:matrixL1}. The second endpoint is a complete isometry.
+For $a\in G$ the map
+\[
+       f(s)\longmapsto\sigma(a,a^{-1}s) f(a^{-1}s)
+\]
+is a complete isometry on $L^p$, by the endpoint formulas and
+interpolation. On the Fourier side this map is left multiplication
+by $\lambda_\sigma(a)$ on $M_\sigma$ and a unitary on $L^2$.
+It follows that the completely bounded norm on tests supported
+in $E$ is unchanged on replacing $E$ by $a^{-1}E$.
+
+\subsection{A lower bound in terms of set intersections}
+
+Fix a compact $Q\subset G$ of measure $m>0$, and put
+\begin{equation}\label{eq:cQ}
+        c_Q=\left(m\int_Q w(t)^2\,dt\right)^{1/2},
+   \qquad b_Q(x)=\mu(Q\cap xQ).
+\end{equation}
+For a measurable set $E$, let $C_{\sigma,p}(E)$ denote the
+completely bounded norm of the Fourier transform restricted to
+$L^p(E)$, with functions extended by zero. The extension is
+completely isometric by the endpoint formulas and restriction.
+
+\begin{proposition}\label{prop:lowergroup}
+For every such $E,Q$ and $1\le p\le2$,
+\begin{equation}\label{eq:intersect}
+        C_{\sigma,p}(E)\ \ge\ \frac{1}{m c_Q}\int_E b_Q(x)\,dx .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $V:\C^n\to L^2(Q)$ be any isometry, interpreting the range
+as vectors on $G$ by extension by zero. Put
+\[
+       B(x)=V^*\lambda_\sigma(x)V,\qquad F(x)=\overline{B(x)}.
+\]
+Both have matrix $L^\infty$ norm at most one. Their matrix $L^1$
+norms are at most $c_Q$. Indeed the amplification in
+\eqref{eq:matrixL1} for $B$ is a compression of the operator
+on $L^2(Q;\C^k)$ with kernel
+\[
+                    U(st^{-1})\sigma(st^{-1},t) w(t)
+\]
+for a $k$-by-$k$ contraction $U$. Its operator norm is bounded
+by the Hilbert--Schmidt norm of the scalar majorant $w(t)$ on
+$Q\times Q$, which is $c_Q$. Entrywise conjugation preserves
+\eqref{eq:matrixL1}. All these estimates hold after restriction
+to $E$. Consequently
+\begin{equation}\label{eq:testin}
+                 \|\mathbf1_E F\|_{M_n(L^p)}\le c_Q^{1/p}.
+\end{equation}
+
+On the range of the transform test by the compression
+$X\mapsto V^*XV$, of complete norm at most one on $M_\sigma$.
+On the $L^2$ endpoint its amplification acts, up to tensor order,
+by
+\[
+                   X\longmapsto\int B(x)\otimes X(x)\,dx .
+\]
+The formulas agree by \eqref{eq:kernel}. The last map has
+operator norm at most one on $M_k(L^1)$ and at most $c_Q$ on
+$M_k(L^\infty)$, by \eqref{eq:matrixL1} applied respectively
+to $X$ and $B$. Hence it has norm at most $c_Q^{1/2}$ on
+$M_k(L^2)$, independently of $k$. Interpolating on
+\eqref{eq:FL} gives the bound $c_Q^{1/q}$.
+Applying this test at level $n$ to the transform of
+$\mathbf1_E F$ gives
+\begin{equation}\label{eq:tensorlower}
+ c_Q C_{\sigma,p}(E)
+       \ge\left\|\int_E B(x)\otimes\overline{B(x)}\,dx\right\|_{\rm op}.
+\end{equation}
+
+Take the supremum over $V$. The matrices on the right compress
+the operator
+\[
+       A_E=\int_{E\cap QQ^{-1}}
+               \lambda_\sigma(x)\otimes\overline{\lambda_\sigma(x)}\,dx
+\]
+to subspaces $V\C^n\otimes\overline{V\C^n}$, using the conjugate
+Hilbert space in the second factor. Their union is dense in
+$L^2(Q\times Q)$ by approximation by finite sums of simple tensors.
+It therefore suffices to test the quadratic form of $A_E$ on
+vectors in $L^2(Q\times Q)$.
+
+Take a unit $L^2$ function $h$ supported in a small neighbourhood
+of the identity and set
+\[
+            u_h(s,t)=\mathbf1_Q(s)\mathbf1_Q(t)h(s^{-1}t).
+\]
+As the neighbourhood shrinks, $\|u_h\|_2^2\to m$.
+Indeed $t=sv$ gives a weighted average, with density $|h(v)|^2$,
+of $\mu(Q\cap Qv^{-1})$. For $x\in QQ^{-1}$ the matrix
+coefficient on $u_h$ of the tensor of translations equals
+\begin{align*}
+ \int |h(v)|^2\int
+   &\mathbf1_{Q\cap xQ}(s)\,\mathbf1_{Q\cap xQ}(sv)\\[-2pt]
+   &{}\cdot\sigma(x,x^{-1}s)
+              \overline{\sigma(x,x^{-1}sv)}\,ds\,dv .
+\end{align*}
+Here $(x^{-1}s)^{-1}(x^{-1}t)=s^{-1}t$.
+To pass to the limit, set
+\[
+   k(x,s)=\mathbf1_{Q\cap xQ}(s)\sigma(x,x^{-1}s).
+\]
+This belongs to $L^2(QQ^{-1}\times G)$. Replacing $k(x,sv)$ by
+$k(x,s)$ in the inner integral costs at most
+$\|k\|_2\|k(\cdot,\cdot\,v)-k\|_2$ after integration in $x$
+over $E\cap QQ^{-1}$. The error tends to zero by strong continuity
+of right translation, leaving the integral of $b_Q$ over $E$.
+Dividing the quadratic form by $\|u_h\|_2^2$ and taking the limit
+in \eqref{eq:tensorlower} proves \eqref{eq:intersect}.
+\end{proof}
+
+\subsection{Arbitrary measurable support and matrix multipliers}
+
+\begin{proof}[Proof of Theorem~\ref{thm:group}]
+It suffices to consider $0<\mu(E)<\infty$, by passing to a
+finite-measure subset if necessary. Fubini gives
+\[
+               \int_G b_Q(x)\,dx=m\mu(Q^{-1}),
+ \qquad
+ \frac{\mu(Q^{-1})}{c_Q}
+   =\frac{\int_Q w}{(m\int_Q w^2)^{1/2}}\longrightarrow1
+\]
+as compact neighbourhoods $Q$ shrink to the identity.
+For a given $\varepsilon>0$, choose $Q$ small enough that
+\[
+       \int_E \mathbf1_{G\setminus E}(ax)\,da
+               \le\varepsilon\mu(E)\qquad(x\in QQ^{-1})
+\]
+by continuity of right translation. Averaging with weight $b_Q(x)$
+gives some $a\in E$ for which
+$\int_{a^{-1}E} b_Q\ge (1-\varepsilon)m\mu(Q^{-1})$.
+Translation invariance of the restricted norm and
+Proposition~\ref{prop:lowergroup} give the asserted norm one.
+All integrations involving $E$ can be performed on countable
+unions of compact sets up to null sets, by Haar regularity
+for finite-measure sets.
+
+Now let $U\in M_k(L^\infty(G))$ act by $f\mapsto Uf$.
+The resulting map $L^p\to M_k(L^p)$ has complete norm at most
+$\|U\|_\infty$. At $\infty$ this is the matrix tensor product
+bound, and at $1$ it follows by absorbing $U$ into the testing
+matrix in \eqref{eq:matrixL1}. Interpolation gives the intermediate
+orders. Composing with the Fourier transform proves the upper bound.
+
+For a scalar multiplier $u$, choose $0<c<\|u\|_\infty$ and restrict
+to $E=\{|u|>c\}$. Multiplication by $\mathbf1_E/u$, set equal to zero
+off $E$, has complete norm at most $1/c$. The result on $E$ therefore
+gives $\|\F_{\sigma,p} M_u\|_{\rm cb}\ge c$. For a matrix $U$,
+compress the output between two constant unit vectors to obtain the
+scalar multiplier $\eta^*U\xi$. A countable dense choice of these
+vectors recovers the essential supremum of $\|U(x)\|_{\rm op}$.
+\end{proof}
+
+\section{Weyl transforms and quantum Euclidean spaces}\label{sec:weyl}
+
+For $z=(u,v)\in\R^{2m}$ use the Weyl unitaries
+\[
+          W(z)g(s)=e^{2\pi i v\cdot s+\pi i u\cdot v}g(s+u),
+  \qquad \rho(f)=\int_{\R^{2m}} f(z)W(z)\,dz .
+\]
+This is the normalization of \cite[Section 5]{CMMP}.
+The multiplier in $W(z)W(z')=\sigma(z,z')W(z+z')$ is
+$\sigma(z,z')=\exp(\pi i(u\cdot v'-u'\cdot v))$.
+
+\begin{corollary}\label{cor:weyl}
+The map $\rho:L^p(\R^{2m})\to S^q(L^2(\R^m))$ has completely
+bounded norm one. The support restriction and complete isometry
+for multipliers in Theorem~\ref{thm:group} hold for $\rho$.
+\end{corollary}
+\begin{proof}
+The integral kernel of $\rho(f)$ is
+\[
+         (s,t)\longmapsto \int f(t-s,v)e^{\pi i v\cdot(s+t)}\,dv .
+\]
+Partial Plancherel and the variables $t-s,(s+t)/2$ show that
+$\rho$ is unitary from $L^2(\R^{2m})$ onto the Hilbert--Schmidt
+space. It intertwines $\lambda_\sigma(z)$ with left multiplication
+by $W(z)$, by the multiplier identity. These left multiplications
+generate the full algebra of left multipliers by bounded operators.
+Indeed the integrals of $W$ against $L^1\cap L^2$ functions are dense
+in the Hilbert--Schmidt class in its own norm, and that class
+contains every finite-rank operator.
+
+Thus the endpoints in \eqref{eq:FL} identify completely
+isometrically with $\mathcal B(L^2(\R^m))$ and $OH(S^2)$, with
+their usual compatibility. For the latter assertion, convolution
+by $f\in L^2$ on compactly supported $L^2$ vectors corresponds
+to left multiplication by $\rho(f)$, first for $f\in L^1\cap L^2$
+and then by \eqref{eq:kernel} and approximation. Interpolation
+gives the natural $S^q$ matrix norms \cite{Pisier}.
+\end{proof}
+
+More generally, for any real skew-symmetric matrix $\Theta$ use
+$\sigma(x,y)=\exp(i\langle x,\Theta y\rangle/2)$ on $\R^d$.
+These are the quantum Euclidean spaces in \cite{QX}, including
+degenerate $\Theta$. With the canonical trace normalized by
+$\tau(\lambda_\sigma(f))=f(0)$ on Schwartz kernels, twisted
+convolution gives
+\[
+             \tau(\lambda_\sigma(f)^*\lambda_\sigma(f))=\|f\|_2^2.
+\]
+The Plancherel representation of this trace identifies
+$L^2(M_\sigma,\tau)$ with the regular $L^2(\R^d)$
+\cite[Section 2]{QX}. As above, the left action on compactly
+supported $L^2$ vectors is precisely \eqref{eq:kernel},
+so \eqref{eq:FL} gives the natural $L^q(M_\sigma,\tau)$.
+The complete norm is again one, whereas the scalar constant
+in \cite[Theorem 1.1]{QX} is $B_p^d$.
+
+\section{Strict increase at the second matrix level}\label{sec:two}
+
+In the proof on a cube the matrix size tends to infinity.
+We now show that the scalar optimum already fails for two-by-two
+matrices. Write $J=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$.
+Throughout this section $1<p<2$, $q=p/(p-1)$ and
+$r=q/(q-2)$, so $1/p=1/q+1/r$.
+
+\begin{proposition}\label{prop:two}
+For small real $a,b$ set
+\begin{align*}
+ F_{a,b}(x)&=e^{-x^2/2}
+      \begin{pmatrix}e^{iax}&b\\ b&e^{-iax}\end{pmatrix},\\
+ D_{a,b}&=\alpha_b I+e^{-a^2/(2p)}\delta_b J,\qquad
+ \alpha_b=\frac{(1+b)^p+(1-b)^p}2,\quad
+ \delta_b=\frac{(1+b)^p-(1-b)^p}2,\\
+ Z_{a,b}&=D_{a,b}^{-1/(2p)} F_{a,b}D_{a,b}^{-1/(2p)} .
+\end{align*}
+Then
+\begin{equation}\label{eq:two}
+ \liminf_{t\to0}\frac1{t^4}
+  \left(\frac{\|\widehat Z_{t,t}\|_{M_2(L^q(\R))}}
+        {B_p\|Z_{t,t}\|_{M_2(L^p(\R))}}-1\right)
+     \ge \frac{2-p}{3}.
+\end{equation}
+Consequently for every $d\ge1$ the second matrix norm exceeds
+$B_p^d$, even with support in an arbitrarily small ball.
+\end{proposition}
+
+\subsection{Factoring the two matrix norms}
+
+Write $S_s^n$ for $n$-by-$n$ matrices with Schatten $s$-norm,
+using the ordinary trace. For an operator space $E$ use the
+vector-valued Schatten norm of Pisier,
+\begin{equation}\label{eq:pisier}
+ \|F\|_{S_s^n[E]}
+   =\inf_{F=A X B}\|A\|_{2s}\|X\|_{M_n(E)}\|B\|_{2s}
+      \qquad(1\le s<\infty).
+\end{equation}
+Here $A,B$ are constant $n$-by-$n$ matrices.
+We also use the Fubini identity $S_s^n[L^s]=L^s(S_s^n)$ and
+the matrix norm formula
+\begin{equation}\label{eq:matrixsup}
+ \|X\|_{M_n(E)}
+    =\sup_{\|A\|_{2s},\|B\|_{2s}\le1}\|A X B\|_{S_s^n[E]}.
+\end{equation}
+See \cite{PisierV} and \cite[Section 4]{BG}. For the commutative
+Fubini identity one can
+start with finite step functions, using the diagonal subspace of
+a Schatten class and the completely contractive diagonal
+projection, and then take limits.
+
+We give the short deduction of \eqref{eq:matrixsup} from
+\eqref{eq:pisier}. The upper bound for the supremum is immediate.
+Represent $E$ completely isometrically on a Hilbert space and
+test $X$ between unit vectors in the $n$-fold Hilbert direct sum.
+By changing the two matrix bases independently, the vectors have
+components $a_i u_i$ and $b_j v_j$ with orthonormal systems
+$(u_i),(v_j)$ and nonnegative unit $\ell^2$ vectors $a,b$
+(enlarge the space if necessary). Take
+$A=\operatorname{diag}(a_i^{1/s})$, $B=\operatorname{diag}(b_j^{1/s})$
+and write $A X B=C Y D$.
+With $Q=\operatorname{diag}(a_i^{1/s'})$ and
+$R=\operatorname{diag}(b_j^{1/s'})$, where $1/s+1/s'=1$,
+the absolute value of the tested coefficient is bounded by
+\[
+ \|QC\|_2\,\|Y\|_{M_n(E)}\,\|DR\|_2
+ \le\|C\|_{2s}\,\|Y\|_{M_n(E)}\,\|D\|_{2s}.
+\]
+Indeed the norms of $(QC)^*(u_i)_i$ and $DR(v_j)_j$ are the
+indicated Hilbert--Schmidt norms by orthonormality, and the last
+step is H\"older. Taking the infimum proves the formula. For
+$E=L^s$ the inner norm is $\|A X B\|_{L^s(S_s^n)}$ by Fubini.
+
+For $F=F_{a,b}$ take minimizing factors in \eqref{eq:pisier}
+at $s=p$, $E=L^p$. They may be taken positive by polar
+decomposition, with $\|A\|_{2p}=\|B\|_{2p}=1$. Indeed, normalized
+outside factors form a compact set, and on a minimizing sequence
+with bounded $\|X\|_{M_2(E)}$ the limiting factors are invertible.
+A left or right null vector would annihilate $F$ almost everywhere
+on the corresponding side. Since $F$ is invertible pointwise,
+we can pass to the limit in $X=A^{-1}F B^{-1}$ and obtain
+attainment by continuity.
+
+At these factors
+\[
+      \|A X B\|_{L^p(S_p^2)}=\|A\|_{2p}\|X\|_{M_2(L^p)}\|B\|_{2p}.
+\]
+Replacing $A$ by $e^{tH}A$, $H=H^*$, gives an inequality with
+the left side at most the right side. Differentiating logarithms
+at zero and varying $H$ gives
+\[
+ A^{2p}=\frac{\int |F(x)^*|^p\,dx}{\|F\|_{L^p(S_p^2)}^p},\qquad
+ B^{2p}=\frac{\int |F(x)|^p\,dx}{\|F\|_{L^p(S_p^2)}^p},
+\]
+where one uses a right multiplication for the second formula.
+To evaluate the two integrals, factor the matrix in $F$ as
+$U(I+bJ)U$ with $U=\operatorname{diag}(e^{iax/2},e^{-iax/2})$.
+Gaussian integration gives $D_{a,b}\int e^{-p x^2/2}\,dx$ for
+each numerator.
+Thus $X$ is a scalar multiple of $Z_{a,b}$. Applying
+\eqref{eq:pisier} to $\widehat F=A\widehat X B$ yields
+\begin{equation}\label{eq:bridge}
+ \frac{\|\widehat Z_{a,b}\|_{M_2(L^q)}}{\|Z_{a,b}\|_{M_2(L^p)}}
+    \ge \frac{\|\widehat F\|_{S_p^2[L^q]}}{\|F\|_{L^p(S_p^2)}}.
+\end{equation}
+
+For the numerator on the right we have
+\begin{equation}\label{eq:cross}
+ \|Y\|_{S_p^n[L^q]}
+     =\inf_{Y=A X B}\|A\|_{2r}\|X\|_{L^q(S_q^n)}\|B\|_{2r}.
+\end{equation}
+Indeed factor $X$ by \eqref{eq:pisier} at order $q$ and use
+Schatten H\"older for both outside factors. Conversely each positive
+outside factor $C$ at order $p$ in \eqref{eq:pisier} splits as
+$C^{p/r} C^{p/q}$, giving the reverse bound.
+
+\subsection{The minimizing factors for the output}
+
+Put $g(x)=e^{-x^2/2}$. In the frequency coordinate $\xi$ scaled
+so the transform is evaluated at $\xi/(2\pi)$,
+$\widehat F(\xi/(2\pi))=\widehat g(\xi/(2\pi)) M(\xi)$, with
+\[
+ M=\begin{pmatrix}x&b\\ b&y\end{pmatrix},\qquad
+ x=e^{a\xi-a^2/2},\qquad y=e^{-a\xi-a^2/2}.
+\]
+We reuse $x$ as a matrix entry from now on.
+The matrix $M$ is positive definite when $b^2<e^{-a^2}$.
+Let $\mathbb E$ denote expectation under $N(0,1/q)$, the
+probability measure proportional to $|\widehat g(\xi/(2\pi))|^q d\xi$.
+Define
+\[
+        L(a,b)=\frac{\|\widehat F\|_{S_p^2[L^q]}}
+                          {2^{1/p}\|\widehat g\|_q}.
+\]
+We claim that
+\begin{equation}\label{eq:scalarmin}
+ L(a,b)=\min_{h\in\R}
+ \cosh(2rh)^{1/r}
+ \left(\mathbb E\,\frac12
+       \Tr\left[(e^{-hJ} M e^{-hJ})^q\right]\right)^{1/q}.
+\end{equation}
+
+To see this, normalize the factors in \eqref{eq:cross}
+by $\|A\|_{2r}=\|B\|_{2r}=1$. There is a minimizing pair as
+above. We show that $S=AA^*$ and $T=B^*B$ are unique.
+For two minimizing pairs with indices $0,1$ put
+\[
+ e^H=S_0^{-1/2} S_1 S_0^{-1/2},\qquad
+ e^K=T_0^{-1/2} T_1 T_0^{-1/2},
+ \quad H=H^*,\quad K=K^*.
+\]
+On the strip $0\le\Re z\le1$, apply the three-lines theorem in
+$L^q(S_q^2)$ to
+\[
+ e^{-zH/2} S_0^{-1/2} \widehat F\, T_0^{-1/2}e^{-zK/2}.
+\]
+Both boundary norms equal the minimum by polar decomposition.
+At the midpoint the corresponding left square is
+$S_{1/2}=S_0^{1/2}e^{H/2}S_0^{1/2}\le(S_0+S_1)/2$.
+Its Schatten $r$-norm is at most one, strictly less if
+$S_0\ne S_1$ by strict convexity. The right square has the same
+property. A strict decrease would contradict \eqref{eq:cross}.
+By adjunction $S=T$, and by reflection of frequency and
+conjugation by $J$ one has $JSJ=S$. Thus the positive outside
+factors agree and are scalar multiples of $e^{hJ}$ for some real
+$h$. Substitution in \eqref{eq:cross} proves \eqref{eq:scalarmin}.
+
+\subsection{The mixed fourth-order term}
+
+Let $\Phi(a,b,h)$ be the expression minimized in
+\eqref{eq:scalarmin}. It is smooth near the origin. On a small
+closed parameter box the matrix and its inverse and all their
+derivatives of any fixed order are bounded by $C e^{C|\xi|}$.
+The same holds after taking the power $q$, for example by the
+divided-difference formulas for a matrix function on the positive
+axis. These bounds permit differentiation under Gaussian integration.
+
+At $b=0$ the minimizing $h$ is zero by symmetry and uniqueness,
+so $L(a,0)=1$. Write
+\[
+ d=\frac{x^{q-1}-y^{q-1}}{x-y},\qquad
+ e=\frac{x^{q-1}+y^{q-1}}{x+y},\qquad u=x+y,
+\]
+with continuous values on the diagonal. The quadratic expansion
+at $b=h=0$, holding $a$ fixed, is
+\begin{align}
+ \Phi(a,b,h)
+    &=1+\frac12\bigl(D b^2-2A b h+C h^2\bigr)
+               +O((|b|+|h|)^3),\label{eq:second}\\
+ D&=\mathbb E d,\qquad A=\mathbb E[(d+e)u],
+       \qquad C=4r+\mathbb E[(d+e)u^2].\nonumber
+\end{align}
+Indeed, writing $M_0=\operatorname{diag}(x,y)$, the matrix inside
+the power is
+\[
+ M_0+(b-hu)J+(h^2u-2bh)I+O_\xi((|b|+|h|)^3).
+\]
+For $\Tr M^q/q$ the second derivative along $J$ at $M_0$ is
+$2d$, and the first derivative along $I$ is $eu$.
+The factor involving $\cosh$ contributes $2rh^2$.
+
+As $C>0$, the implicit function theorem gives a smooth minimizing
+$h$ near zero. Indeed, the global minimizers converge to zero
+as $(a,b)\to(0,0)$ by compactness of the normalized outside factors,
+the invertibility argument above and uniqueness. Hence
+\[
+              L_{bb}(a,0)=D-A^2/C .
+\]
+With $s=a^2$, expansion of the three expectations gives
+\begin{align*}
+ D&=(q-1)-\frac{(q-1)(q-2)}{3}s+O(s^2),\\
+ A&=2q-\frac{(q-1)(2q-1)}{3}s+O(s^2),\\
+ C&=4(r+q)-\frac{4(q-1)(q+1)}{3}s+O(s^2).
+\end{align*}
+Indeed, with $v=a\xi$ we have
+\[
+ d=e^{-(q-2)s/2}\frac{\sinh((q-1)v)}{\sinh v},\qquad
+ e=e^{-(q-2)s/2}\frac{\cosh((q-1)v)}{\cosh v},\qquad
+ u=2e^{-s/2}\cosh v .
+\]
+Taking the terms through degree two in $a$ and using
+$\mathbb E\xi^2=1/q$ gives these coefficients. Substitution of
+$r=q/(q-2)$ now yields
+\[
+                 L_{bb}(a,0)=p-1+\frac{2(2-p)}3 a^2+O(a^4).
+\]
+
+The function $L$ is even in each variable, by frequency reflection
+and conjugation by $\operatorname{diag}(1,-1)$. Also
+$L(0,b)=\alpha_b^{1/p}$ by the elementary tensor norm in
+\eqref{eq:pisier}, or directly by minimizing \eqref{eq:scalarmin}
+at $a=0$. Since $(\alpha_b^{1/p})''|_{b=0}=p-1$, the two axis
+identities and Taylor's formula yield
+\[
+ \frac{\|\widehat F_{t,t}\|_{S_p^2[L^q]}}
+        {B_p\|F_{t,t}\|_{L^p(S_p^2)}}
+       =\frac{L(t,t)}{\alpha_t^{1/p}}
+       =1+\frac{2-p}{3}t^4+O_p(t^6).
+\]
+Here $\|\widehat g\|_q=B_p\|g\|_p$.
+This proves \eqref{eq:two} by \eqref{eq:bridge}.
+In higher dimension tensor with scalar Gaussians in the other
+coordinates. Multiplication by a fixed scalar function in a new
+variable multiplies the matrix $L^s$ norm by its $L^s$ norm,
+by \eqref{eq:matrixsup}.
+Approximation by compactly supported tests preserves strictness
+by continuity. Dilation then gives the local assertion.
+
+\subsection{An explicit two-by-two example}
+
+At $p=4/3$ the preceding test yields the concrete bound
+\begin{equation}\label{eq:concrete}
+       H_{4/3,2}(\R)>\frac{421}{400}B_{4/3}>0.985 .
+\end{equation}
+Take $b=62/63$ and $a>0$ such that $c=e^{-a^2/8}=10/11$.
+In this case $M$ is invertible with negative determinant
+$v=c^8-b^2$. Formula \eqref{eq:scalarmin} remains valid because
+$q=4$ is even. The argument for the minimizing factors uses only
+invertibility, adjunction and reflection, and $F$ is still
+invertible since $b<1$.
+
+Write $t=\tanh(2h)$ and $U=c^4\cosh(a\xi)$, with
+$\xi\sim N(0,1/4)$. The determinant of $e^{-hJ} M e^{-hJ}$
+is $v$ and half its trace is $(U-bt)/\sqrt{1-t^2}$.
+For half-trace $w$ and determinant $v$, half the trace of the fourth
+power is $8w^4-8vw^2+v^2$. Since
+$\alpha_b^3=313^3/63^4$, \eqref{eq:bridge} and
+\eqref{eq:scalarmin} reduce the first inequality of
+\eqref{eq:concrete} to positivity on $[-1,1]$ of
+\begin{align*}
+ P(t)={}&(1+t^2)^2\big[8\mathbb E(U-bt)^4
+        -8v(1-t^2)\mathbb E(U-bt)^2+v^2(1-t^2)^2\big]\\
+ &{}-\frac{313^3}{63^4}\left(\frac{421}{400}\right)^4(1-t^2)^4 .
+\end{align*}
+All coefficients are rational, since
+$\mathbb E U^k=2^{-k}\sum_{j=0}^k\binom{k}{j}c^{4k-(k-2j)^2}$.
+For $(l,r)=(-1,9/20)$ and $(9/20,1)$ expand
+\[
+             (1+z)^8 P\left(\frac{l+r z}{1+z}\right).
+\]
+For each $j=0,\ldots,8$ the coefficient of $z^j$ is greater than
+$\binom8j/3000$ in both expansions, by the binomial theorem.
+This proves positivity on both intervals. The accompanying
+\texttt{two.py} verifies these eighteen inequalities in rational
+arithmetic.
+
+\section{A strict upper bound at every finite level}\label{sec:finite}
+
+The approach to one requires unbounded matrix size. The issue is
+uniformity over all matrix functions of a given size, even when
+their singular values spread over many scales.
+
+\begin{theorem}\label{thm:finite}
+For every $d\ge1$ there exists $C_d<\infty$ such that, for
+$1<p<2$, $q=p/(p-1)$ and all $n\ge1$,
+\[
+ H_{p,n}(\R^d)\le 1-\sin(2\pi/q)\exp(-C_d n^2).
+\]
+\end{theorem}
+
+We use the following form of the Nazarov--Jaming uncertainty
+principle \cite[Main Theorem]{Jaming}. For measurable $E,D\subset\R^d$ of finite
+measure and $f\in L^2(\R^d)$ supported on $E$,
+\begin{equation}\label{eq:uncertainty}
+       \|f\|_2^2\le C(d)e^{C(d)|E||D|}
+                   \int_{\R^d\setminus D}|\widehat f|^2 .
+\end{equation}
+We will extract two such sets of measure product $O(n^2)$ by
+averaging along the two edges of an interpolation strip. On the
+first edge an average locates an entry with substantial mass
+in a bounded interval of logarithmic singular values. On the
+second edge a shift of the averaging kernel by one imaginary unit
+picks out exactly the same entry and an output at the reciprocal
+scale. The shift is needed because singular values occur to
+different powers at the two edges.
+
+\subsection{The two boundary estimates}
+
+Put $\theta=2/q$ and $1/r=1-\theta$. Take $k=\lceil K_d n^2\rceil$
+with $K_d\ge1$ to be chosen. Suppose that
+\[
+ H_{p,n}(\R^d)>1-\epsilon,\qquad
+             \epsilon=\sin(\pi\theta)e^{-50k}.
+\]
+By \eqref{eq:matrixsup} we may choose matrix functions $F$ with
+\begin{equation}\label{eq:nearsp}
+        \|F\|_{L^p(S_p^n)}=1,\qquad
+        \|\widehat F\|_{S_p^n[L^q]}>1-\epsilon.
+\end{equation}
+Indeed, start with a unit matrix test $X$ and multiply $\widehat X$
+on the left and right by matrices of Schatten $2p$-norm one that
+nearly realize the supremum in \eqref{eq:matrixsup} for the
+operator space $L^q$, using $S_p^n[L^q]$ there. The same products with
+$X$ have $L^p(S_p^n)$ norm at most one. We may take $X$ simple with finite-measure support by density,
+then normalize the product to obtain $F$.
+
+Write a singular value decomposition
+\[
+        F(x)=\sum_a s_a(x)^{1/p} U_a(x),\qquad
+        U_a=u_a v_a^*,\quad s_a>0,
+\]
+omitting zero singular values. Thus $\int\sum_a s_a=1$. Put
+\[
+ A=\int\sum_a s_a u_a u_a^*,\qquad
+ B=\int\sum_a s_a v_a v_a^*,\qquad
+ F_z=\sum_a s_a^{1-z/2}U_a .
+\]
+Use fixed left and right bases in which $A,B$ are diagonal with
+entries $\alpha_i,\beta_j$ respectively. All matrix powers act
+on the respective supports, with value zero on the kernels.
+In fact $F_z$ takes values between these supports almost everywhere.
+Write
+\[
+             Y_z=A^{(z-1)/2}\widehat{F_z} B^{(z-1)/2}.
+\]
+Since $\widehat F=A^{1/(2r)}Y_\theta B^{1/(2r)}$, the two outside
+factors have Schatten $2r$-norm one. By \eqref{eq:cross} and
+\eqref{eq:nearsp}, $\|Y_\theta\|_{L^q(S_q^n)}>1-\epsilon$.
+
+Choose a simple dual test $G=\sum_b t_b^{1/p} V_b$, in the same
+singular value notation, with finite-measure support,
+$\int\sum_b t_b=1$ and $\Re\Phi(\theta)>1-\epsilon$, where
+\[
+  G_z=\sum_b t_b^{1-z/2}V_b,\qquad
+  \Phi(z)=\int\Tr\bigl[G_{\bar z}(\xi)^*Y_z(\xi)\bigr]\,d\xi .
+\]
+The scalar function is bounded and analytic on the open strip
+$0<\Re z<1$ and continuous on its closure, by simplicity of the
+data. For every real $\tau$,
+\begin{equation}\label{eq:finiteedges}
+  \|Y_{i\tau}\|_{L^\infty(S_\infty^n)}\le1,\qquad
+  \|Y_{1+i\tau}\|_{L^2(S_2^n)}=1 .
+\end{equation}
+For the first assertion test on vectors and apply Cauchy--Schwarz
+in $(x,a)$ with weights $s_a(x)$. The two square integrals are
+bounded by the squared vector norms by the definitions of $A,B$.
+The second assertion is Plancherel. The corresponding dual norms
+of $G_{\bar z}$ equal one, so $|\Phi|\le1$ by the three-lines theorem.
+
+The harmonic measures at $\theta$ on the two edges of the strip
+have densities
+\[
+       \frac{\sin(\pi\theta)}
+       {2(\cosh(\pi\tau)\mp\cos(\pi\theta))}.
+\]
+Each is at least $\tfrac14\sin(\pi\theta)e^{-8\pi k}$ on
+$[-8k,8k]$. The Poisson formula for $1-\Re\Phi$ therefore gives
+\begin{equation}\label{eq:averagevertical}
+  \int_{-8k}^{8k}(1-\Re\Phi(j+i\tau))\,d\tau
+        \le 4e^{-20k}\qquad (j=0,1).
+\end{equation}
+In particular, writing $\|\cdot\|_2$ for the $L^2(S_2^n)$ norm,
+\begin{equation}\label{eq:nearunitary}
+   \int_{-8k}^{8k}
+    \|Y_{1+i\tau}-G_{1-i\tau}\|_2^2\,d\tau\le8e^{-20k}.
+\end{equation}
+
+\subsection{Averaging on a logarithmic interval}
+
+Define an entire function $\rho$ by
+\[
+ \rho(z)=c_k\left(\frac{\sin(z/(2k))}{z/(2k)}\right)^{2k},
+ \qquad \int_\R\rho(\tau)\,d\tau=1 .
+\]
+The constants $c_k$ are bounded, by integrating on $[-1,1]$.
+For $-1\le y\le0$ we have
+\[
+   |\rho(\tau+iy)|\le C\min\{1,(2k/|\tau|)^{2k}\},\qquad
+   \int_{|\tau|>8k}|\rho(\tau+iy)|\,d\tau\le C e^{-2k}.
+\]
+Indeed $|\sin w|\le e^{|\Im w|}\min(1,|w|)$.
+The function
+\[
+       \chi(v)=\int_\R\rho(\tau)e^{-i\tau v/2}\,d\tau
+\]
+vanishes off $[-2,2]$, by writing the sinc factor as an
+average of characters on an interval and taking $2k$ convolutions.
+Contour translation gives the second identity we need,
+\begin{equation}\label{eq:shift}
+  \int_\R\rho(\tau-i)e^{-i\tau v/2}\,d\tau=e^{v/2}\chi(v).
+\end{equation}
+Here and below $C$ denotes absolute constants which may vary.
+
+By \eqref{eq:averagevertical},
+$\Re\int\rho(\tau)\Phi(i\tau)\,d\tau\ge1-Ce^{-2k}$.
+We first discard the rows with $\alpha_i<1/(64n)$ and columns
+with $\beta_j<1/(64n)$. Let $P_0,Q_0$ project onto these two
+coordinate sets. Then $\|P_0Y_{1+i\tau}\|_2\le1/8$ and
+$\|Y_{1+i\tau}Q_0\|_2\le1/8$, by Plancherel and the definitions
+of $A,B$. The corresponding norms of $G_{1-i\tau}$ are independent
+of $\tau$ by singular vector orthogonality. By
+\eqref{eq:nearunitary} each is at most $1/8+Ce^{-10k}$.
+Writing $V_b=u'_b(v'_b)^*$ gives, for every $\tau$,
+\[
+ \|P_0 G_{-i\tau}\|_{L^1(S_1^n)}
+ \le \int\sum_b t_b\|P_0u'_b\|
+ \le\left(\int\sum_b t_b\|P_0u'_b\|^2\right)^{1/2}
+ =\|P_0G_{1-i\tau}\|_2 .
+\]
+The column estimate is identical. Hence by \eqref{eq:finiteedges},
+replacing $G_{-i\tau}$ by $(I-P_0)G_{-i\tau}(I-Q_0)$ in the
+left edge pairing costs at most $1/4+Ce^{-10k}$.
+
+For large enough $K_d$, some retained entry $(i,j)$ thus contributes
+at least $1/(2n^2)$ in modulus to the averaged pairing.
+Fix this entry, put $a_0=\alpha_i\beta_j\ge(64n)^{-2}$, and write
+\[
+  L_M(x)=\sum_a s_a(x)\chi\bigl(\log(s_a(x)/M)\bigr)(U_a(x))_{ij}.
+\]
+Expanding both singular value decompositions, the contribution is
+\begin{equation}\label{eq:bandpair}
+     a_0^{-1/2}\int \sum_b t_b(\xi)\overline{(V_b(\xi))_{ij}}\,
+       \widehat{L_{a_0/t_b(\xi)}}(\xi)\,d\xi .
+\end{equation}
+Indeed the oscillation in $\tau$ is
+$\exp(-i\tau\log(s_a t_b/a_0)/2)$.
+Since $\int\sum_b t_b=1$, some $M>0$ satisfies
+\[
+            \|L_M\|_1\ge \frac{\sqrt{a_0}}{3n^2}
+                          \ge\frac{1}{192n^3}.
+\]
+For $f=M^{-1/2}L_M$, the set $E=\{x:f(x)\ne0\}$ lies where at least one
+$s_a\ge Me^{-2}$. Hence
+\begin{equation}\label{eq:massone}
+        |E|\le e^2/M,\qquad
+        \|f\|_2\ge\frac{1}{192 e n^3}.
+\end{equation}
+
+\subsection{The reciprocal interval on the Fourier side}
+
+Take the $(i,j)$ entry of $Y_{1+i\tau}-G_{1-i\tau}$, multiply
+by $(M/a_0)^{i\tau/2}\rho(\tau-i)$ and integrate in $\tau$.
+The resulting $L^2$ norm is at most $Ce^{-2k}$. On $[-8k,8k]$
+this follows by Cauchy--Schwarz from \eqref{eq:nearunitary}
+and the uniform bound on the kernel. On the complement use the
+tail bound and the two unit norms.
+
+The first term is exactly $\widehat f$. Indeed, the matrix
+powers in $Y_{1+i\tau}$ cancel $a_0^{-i\tau/2}$ and by
+\eqref{eq:shift} each input coefficient becomes
+\[
+    s_a^{1/2}\exp\bigl(\tfrac12\log(s_a/M)\bigr)
+        \chi\bigl(\log(s_a/M)\bigr)
+       =M^{-1/2}s_a\chi\bigl(\log(s_a/M)\bigr).
+\]
+In the second term the corresponding logarithm is
+$\log(a_0/(Mt_b))$. Thus this term vanishes outside the set $D$
+where at least one $t_b\ge e^{-2}a_0/M$. In particular
+\[
+      |D|\le e^2 M/a_0,\qquad
+      \|\mathbf1_{\R^d\setminus D}\widehat f\|_2\le Ce^{-2k}.
+\]
+Both averages are legitimate $L^2$ integrals by the kernel bounds
+and Plancherel. We have $|E||D|\le e^4(64n)^2$.
+Combining \eqref{eq:uncertainty} with \eqref{eq:massone} gives
+\[
+       (192 e n^3)^{-2}\le C(d)\exp(C(d)n^2-4k).
+\]
+This is impossible for $k=\lceil K_d n^2\rceil$ with $K_d$
+sufficiently large depending only on $d$. Taking
+$C_d=50(K_d+1)$ proves Theorem~\ref{thm:finite}.
+
+\subsection{Growth in the dimension}
+
+The other upper bound in Theorem~\ref{thm:main} follows from the
+scalar inequality. For $1<p<2$ and $1/r=2/p-1$, taking the two
+outside factors equal to $I_n$ in \eqref{eq:cross} gives
+\begin{align*}
+ \|\widehat F\|_{S_p^n[L^q]}
+ &\le n^{1/r}\|\widehat F\|_{L^q(S_q^n)}
+  \le n^{1/r}\left(\sum_{i,j}\|\widehat F_{ij}\|_q^2\right)^{1/2}\\
+ &\le n^{1/r}B_p^d\left(\sum_{i,j}\|F_{ij}\|_p^2\right)^{1/2}
+  \le n^{1/r} B_p^d\|F\|_{L^p(S_p^n)} .
+\end{align*}
+The second and fourth bounds use Minkowski's inequality and
+comparison with the Hilbert--Schmidt norm, since $p<2<q$.
+By \eqref{eq:matrixsup}, applied to $\widehat X$ with
+$E=L^q$ and $s=p$, we may use this estimate with $F=A X B$
+and take the supremum over both factors. Thus
+$H_{p,n}(\R^d)\le n^{2/p-1}B_p^d$.
+In particular, for any sequence with $\log n(d)=o(d)$,
+\[
+               \lim_{d\to\infty} H_{p,n(d)}(\R^d)^{1/d}=B_p .
+\]
+The scalar lower bound gives one direction, and the two endpoints
+follow directly from the scalar and complete norms.
+
+\section*{Acknowledgment}
+
+I asked for a new problem of substantial mathematical interest
+and encouraged transferring ideas across topics.
+Astra, an AI assistant from OpenAI, selected Pisier's question,
+developed the compressed translation tests, the perturbation of
+a matrix Gaussian and the finite-level upper bound, checked
+the estimates and drafted the paper.
+
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{4bp}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Babenko}
+K. I. Babenko, \emph{An inequality in the theory of Fourier integrals},
+Izv. Akad. Nauk SSSR Ser. Mat. \textbf{25} (1961), 531--542.
+
+\bibitem{Beckner}
+W. Beckner, \emph{Inequalities in Fourier analysis},
+Ann. of Math. (2) \textbf{102} (1975), 159--182.
+
+\bibitem{BG}
+S. Beigi and M. M. Goodarzi,
+\emph{Operator-valued Schatten spaces and quantum entropies},
+\href{https://doi.org/10.1007/s11005-023-01712-9}{Lett. Math. Phys.
+\textbf{113} (2023)}, \href{https://arxiv.org/abs/2207.06693v3}
+{arXiv:2207.06693v3}.
+
+\bibitem{CMMP}
+M. G. Cowling, A. Martini, D. M\"uller and J. Parcet,
+\emph{The Hausdorff--Young inequality on Lie groups},
+\href{https://doi.org/10.1007/s00208-018-01799-9}{Math. Ann.
+\textbf{375} (2019), 93--131}.
+
+\bibitem{Daws}
+M. Daws, \emph{Representing multipliers of the Fourier algebra on
+non-commutative $L^p$ spaces},
+\href{https://doi.org/10.4153/CJM-2011-020-2}{Canad. J. Math.
+\textbf{63} (2011), 798--825},
+\href{https://arxiv.org/abs/0906.5128v2}{arXiv:0906.5128v2}.
+
+\bibitem{Jaming}
+P. Jaming, \emph{Nazarov's uncertainty principles in higher
+dimension}, J. Approx. Theory \textbf{149} (2007), 30--41.
+
+\bibitem{PisierV}
+G. Pisier, \emph{Non-commutative vector valued $L_p$-spaces and
+completely $p$-summing maps}, Ast\'erisque \textbf{247} (1998).
+
+\bibitem{Pisier}
+G. Pisier, \emph{Introduction to Operator Space Theory},
+London Mathematical Society Lecture Note Series \textbf{294},
+Cambridge University Press, 2003.
+
+\bibitem{QX}
+H. Qiu and X. Xiong,
+\emph{Noncommutative sharp Hausdorff--Young inequalities},
+\href{https://arxiv.org/abs/2609.10424v3}{arXiv:2609.10424v3}
+(2026).
+
+\bibitem{Wang}
+Z. Wang, \emph{Sharp local and global Hausdorff--Young inequalities
+on Lie groups}, \href{https://doi.org/10.5281/zenodo.25474074}
+{preprint, 21 December 2026},
+\href{https://github.com/wzm924/sharp-hausdorff-young-lie-groups/blob/9b44cdacaa56efd62ba98a708b30456d49dea6b3/main.tex}{revision 9b44cdac}.
+
+\end{thebibliography}
+\end{document}

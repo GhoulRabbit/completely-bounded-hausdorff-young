@@ -1,0 +1,15 @@
+[-1,9/20] minimum normalized coefficient = 12482051752432253175126544636268313194123/22589457242252826656572047360000000000000000
+[9/20,1] minimum normalized coefficient = 430328808083770754503021976270769420487/1129472862112641332828602368000000000000000
+All 18 polynomial coefficient comparisons and the final scalar bound passed.
+
+p=4/3, beta crosses B_p at N=14, value 0.938965602368
+p=4/3, cos_squared crosses B_p at N=6, value 0.950484433951
+p=3/2, beta crosses B_p at N=20, value 0.953664240936
+p=3/2, cos_squared crosses B_p at N=7, value 0.961939766256
+p=8/7, beta crosses B_p at N=12, value 0.931393740920
+p=8/7, cos_squared crosses B_p at N=5, value 0.933012701892
+p=7/4, beta crosses B_p at N=53, value 0.978789319259
+p=7/4, cos_squared crosses B_p at N=10, value 0.979746486807
+Mixed fourth-order coefficient checked at 90 distinct orders.
+Direct expansion on [-1,9/20] minimum normalized coefficient = 12482051752432253175126544636268313194123/22589457242252826656572047360000000000000000
+Direct expansion on [9/20,1] minimum normalized coefficient = 430328808083770754503021976270769420487/1129472862112641332828602368000000000000000
